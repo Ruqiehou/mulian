@@ -1,0 +1,2 @@
+# Trae IDE HTML 预览自动打包产物，不纳入版本管理
+.trae-html-share-packages/
