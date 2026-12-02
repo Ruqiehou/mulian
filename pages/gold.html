@@ -678,7 +678,7 @@
     <div class="chart-wrap">
         <div class="chart-box">
             <canvas id="priceChart"></canvas>
-            <div class="chart-empty" id="chartEmpty">暂无已发布价格数据</div>
+            <div class="chart-empty" id="chartEmpty">暂无内容</div>
             <div class="chart-tooltip" id="chartTooltip"></div>
         </div>
     </div>
@@ -988,7 +988,7 @@
                 const tr = document.createElement('tr');
                 const td = document.createElement('td');
                 td.colSpan = 5;
-                td.textContent = '暂无价格数据，请检查 gold_prices.js';
+                td.textContent = '暂无内容';
                 td.className = 'tag-pending';
                 tr.appendChild(td);
                 tbody.appendChild(tr);
