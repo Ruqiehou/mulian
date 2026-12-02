@@ -6,5 +6,6 @@ window.GOLD_PRICES = {
     "currency": "文/克"
   },
   "prices": [
+    { "date": "2026-12-02", "time": "22:20", "price": 563.23, "trend": "", "note": "实时金价" }
   ]
 }
