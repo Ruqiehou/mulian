@@ -409,6 +409,84 @@
             font-size: 0.9rem;
             margin-bottom: 1.5rem;
         }
+
+        /* ===== 价格暂不公布 · 空状态 ===== */
+        .price-empty {
+            display: none;
+            position: relative;
+            text-align: center;
+            padding: 2.6rem 1.8rem 2.4rem;
+            background:
+                radial-gradient(circle at 50% 0%, rgba(255, 215, 0, 0.10), transparent 62%),
+                rgba(255, 215, 0, 0.04);
+            border: 1px solid rgba(255, 215, 0, 0.16);
+            border-radius: 18px;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.22);
+            overflow: hidden;
+        }
+        .price-empty::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #ffd700, transparent);
+        }
+        .price-empty-icon {
+            font-size: 2.6rem;
+            line-height: 1;
+            margin-bottom: 1rem;
+            filter: drop-shadow(0 0 14px rgba(255, 215, 0, 0.35));
+        }
+        .price-empty-title {
+            font-size: 1.55rem;
+            font-weight: 700;
+            color: #ffd700;
+            letter-spacing: 0.4rem;
+            text-indent: 0.4rem;
+            margin-bottom: 1rem;
+        }
+        .price-empty-note {
+            max-width: 34rem;
+            margin: 0 auto;
+            font-size: 0.9rem;
+            line-height: 2;
+            color: #8a7a5a;
+            letter-spacing: 0.06rem;
+        }
+        .price-empty-note strong {
+            color: #c8a84e;
+            font-weight: 700;
+        }
+        .price-empty-sub {
+            margin: 1.6rem 0 0.85rem;
+            font-size: 0.78rem;
+            color: #6a5a3a;
+            letter-spacing: 0.28rem;
+            text-indent: 0.28rem;
+        }
+        .price-empty-features {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.6rem;
+        }
+        .feature-chip {
+            font-size: 0.8rem;
+            color: #c8a84e;
+            letter-spacing: 0.1rem;
+            padding: 0.35rem 0.95rem;
+            border-radius: 20px;
+            border: 1px dashed rgba(255, 215, 0, 0.26);
+            background: rgba(255, 215, 0, 0.05);
+            transition: border-color 0.3s, color 0.3s;
+        }
+        .feature-chip:hover {
+            border-color: rgba(255, 215, 0, 0.5);
+            color: #ffd700;
+        }
         .price-table {
             width: 100%;
             border-collapse: collapse;
@@ -445,6 +523,13 @@
             .price-data-hidden { padding: 1.5rem 0.5rem 5rem; }
             .price-table th, .price-table td { padding: 0.5rem 0.4rem; font-size: 0.8rem; }
             .price-table .price-val { font-size: 0.95rem; }
+            .price-empty { padding: 1.9rem 1rem 1.7rem; border-radius: 16px; }
+            .price-empty-icon { font-size: 2.1rem; margin-bottom: 0.8rem; }
+            .price-empty-title { font-size: 1.2rem; letter-spacing: 0.24rem; text-indent: 0.24rem; margin-bottom: 0.8rem; }
+            .price-empty-note { font-size: 0.8rem; line-height: 1.9; }
+            .price-empty-sub { margin: 1.2rem 0 0.7rem; font-size: 0.72rem; letter-spacing: 0.2rem; text-indent: 0.2rem; }
+            .price-empty-features { gap: 0.45rem; }
+            .feature-chip { font-size: 0.73rem; padding: 0.3rem 0.75rem; letter-spacing: 0.06rem; }
         }
 
         /* ===== 金价走势折线图 ===== */
@@ -638,48 +723,66 @@
 <div class="price-data-hidden" id="priceData">
     <h2>金价数据</h2>
 
-    <div class="stat-cards" id="statCards">
-        <div class="stat-card">
-            <div class="stat-label">最新价（文/克）</div>
-            <div class="stat-value" id="statLatest">--</div>
-            <div class="stat-sub" id="statLatestTime">--</div>
-        </div>
-        <div class="stat-card">
-            <div class="stat-label">较上次涨跌</div>
-            <div class="stat-value" id="statChange">--</div>
-            <div class="stat-sub" id="statChangePct">--</div>
-        </div>
-        <div class="stat-card">
-            <div class="stat-label">当日最高 / 最低</div>
-            <div class="stat-value small" id="statRange">--</div>
-            <div class="stat-sub" id="statRangeDate">--</div>
-        </div>
-        <div class="stat-card">
-            <div class="stat-label">当日均价</div>
-            <div class="stat-value" id="statAvg">--</div>
-            <div class="stat-sub" id="statAvgCount">--</div>
+    <div class="price-empty" id="priceEmpty">
+        <div class="price-empty-icon" aria-hidden="true">📊</div>
+        <div class="price-empty-title">暂无新信息</div>
+        <p class="price-empty-note">
+            <strong>说明：</strong>金价信息暂不对外公布，本平台正在进行全面升级。<br>
+            改版完成后将恢复金价发布并公开查询，<strong>全新功能预计上线</strong>，敬请期待。
+        </p>
+        <div class="price-empty-sub">新版功能预览</div>
+        <div class="price-empty-features">
+            <span class="feature-chip">实时金价</span>
+            <span class="feature-chip">日内走势</span>
+            <span class="feature-chip">涨跌对比</span>
+            <span class="feature-chip">一键分享</span>
         </div>
     </div>
 
-    <table class="price-table">
-        <thead>
-            <tr>
-                <th>日期</th>
-                <th>时间</th>
-                <th>金价（文/克）</th>
-                <th>涨跌</th>
-                <th>备注</th>
-            </tr>
-        </thead>
-        <tbody>
-        </tbody>
-    </table>
+    <div class="price-content" id="priceContent">
+        <div class="stat-cards" id="statCards">
+            <div class="stat-card">
+                <div class="stat-label">最新价（文/克）</div>
+                <div class="stat-value" id="statLatest">--</div>
+                <div class="stat-sub" id="statLatestTime">--</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">较上次涨跌</div>
+                <div class="stat-value" id="statChange">--</div>
+                <div class="stat-sub" id="statChangePct">--</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">当日最高 / 最低</div>
+                <div class="stat-value small" id="statRange">--</div>
+                <div class="stat-sub" id="statRangeDate">--</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">当日均价</div>
+                <div class="stat-value" id="statAvg">--</div>
+                <div class="stat-sub" id="statAvgCount">--</div>
+            </div>
+        </div>
 
-    <div class="chart-wrap">
-        <div class="chart-box">
-            <canvas id="priceChart"></canvas>
-            <div class="chart-empty" id="chartEmpty">暂无内容</div>
-            <div class="chart-tooltip" id="chartTooltip"></div>
+        <table class="price-table">
+            <thead>
+                <tr>
+                    <th>日期</th>
+                    <th>时间</th>
+                    <th>金价（文/克）</th>
+                    <th>涨跌</th>
+                    <th>备注</th>
+                </tr>
+            </thead>
+            <tbody>
+            </tbody>
+        </table>
+
+        <div class="chart-wrap">
+            <div class="chart-box">
+                <canvas id="priceChart"></canvas>
+                <div class="chart-empty" id="chartEmpty">暂无新信息</div>
+                <div class="chart-tooltip" id="chartTooltip"></div>
+            </div>
         </div>
     </div>
 </div>
@@ -966,6 +1069,18 @@
         observer.observe(tbody, { childList: true, subtree: true, characterData: true });
         window.addEventListener('resize', draw);
 
+        // 无公布数据时：显示"暂无新信息"说明区，隐藏统计卡片/表格/走势图与复制按钮
+        const priceEmpty = document.getElementById('priceEmpty');
+        const priceContent = document.getElementById('priceContent');
+        function toggleEmptyState(hasData) {
+            priceEmpty.style.display = hasData ? 'none' : 'block';
+            priceContent.style.display = hasData ? 'block' : 'none';
+            ['copyLatestBtn', 'copyLatestBtnMobile'].forEach(id => {
+                const btn = document.getElementById(id);
+                if (btn) btn.style.display = hasData ? '' : 'none';
+            });
+        }
+
         // 从数据文件（window.GOLD_PRICES）加载金价并构建表格行
         function loadData() {
             const rows = (window.GOLD_PRICES && window.GOLD_PRICES.prices) || [];
@@ -985,14 +1100,10 @@
                 tbody.appendChild(tr);
             }
             if (!rows.length) {
-                const tr = document.createElement('tr');
-                const td = document.createElement('td');
-                td.colSpan = 5;
-                td.textContent = '暂无内容';
-                td.className = 'tag-pending';
-                tr.appendChild(td);
-                tbody.appendChild(tr);
+                // 无公布数据时表格整体隐藏，由"暂无新信息"说明区替代，不再生成占位行
+                tbody.innerHTML = '';
             }
+            toggleEmptyState(rows.length > 0);
             refresh();
         }
         loadData();
@@ -1045,7 +1156,7 @@
 
         function handleCopy() {
             const text = buildCopyText();
-            if (!text) { showToast('暂无已发布金价'); return; }
+            if (!text) { showToast('暂无新信息'); return; }
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(text)
                     .then(() => showToast('已复制最新金价 ✔'))
