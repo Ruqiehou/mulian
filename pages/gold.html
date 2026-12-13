@@ -65,21 +65,21 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
-            min-height: 100vh;
-            padding: 2rem;
+            justify-content: flex-start;
+            min-height: auto;
+            padding: 3.2rem 2rem 0;
             width: 100%;
         }
 
         .logo-ring {
-            width: 160px;
-            height: 160px;
+            width: 112px;
+            height: 112px;
             border-radius: 50%;
             border: 3px solid rgba(255, 215, 0, 0.2);
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-bottom: 2.5rem;
+            margin-bottom: 1.5rem;
             position: relative;
             animation: ringPulse 3s ease-in-out infinite;
         }
@@ -100,7 +100,7 @@
             animation: ringSpin 20s linear infinite reverse;
         }
         .logo-ring .icon {
-            font-size: 4rem;
+            font-size: 2.6rem;
             animation: iconGlow 2s ease-in-out infinite alternate;
         }
         @keyframes ringPulse {
@@ -114,10 +114,11 @@
         }
 
         .title-main {
-            font-size: 4.5rem;
+            font-size: 3rem;
             font-weight: 800;
-            letter-spacing: 1.2rem;
-            margin-bottom: 0.5rem;
+            letter-spacing: 0.7rem;
+            margin-bottom: 0.4rem;
+            text-indent: 0.7rem;
             background: linear-gradient(90deg, #ffd700, #fff8dc, #ffd700, #ffaa00, #ffd700);
             background-size: 300% 100%;
             -webkit-background-clip: text;
@@ -131,10 +132,11 @@
         }
 
         .subtitle {
-            font-size: 1.3rem;
+            font-size: 1rem;
             color: #8a7a5a;
-            letter-spacing: 0.5rem;
-            margin-bottom: 3rem;
+            letter-spacing: 0.32rem;
+            text-indent: 0.32rem;
+            margin-bottom: 1.5rem;
         }
 
         .coming-soon {
@@ -205,10 +207,10 @@
         }
 
         .divider {
-            width: 200px;
+            width: 170px;
             height: 1px;
             background: linear-gradient(90deg, transparent, rgba(255,215,0,0.3), transparent);
-            margin: 2.5rem 0 1.5rem;
+            margin: 1.4rem 0 0.2rem;
         }
 
         .hint {
@@ -223,7 +225,7 @@
             gap: 0.8rem;
             flex-wrap: wrap;
             justify-content: center;
-            margin-bottom: 2rem;
+            margin-bottom: 1.1rem;
         }
         .location-tag {
             display: inline-flex;
@@ -232,8 +234,8 @@
             background: rgba(255, 215, 0, 0.08);
             border: 1px solid rgba(255, 215, 0, 0.2);
             border-radius: 30px;
-            padding: 0.5rem 1.4rem;
-            font-size: 1rem;
+            padding: 0.38rem 1.1rem;
+            font-size: 0.9rem;
             color: #c8a84e;
             letter-spacing: 0.15rem;
         }
@@ -246,8 +248,8 @@
             display: inline-flex;
             align-items: center;
             gap: 0.6rem;
-            margin-bottom: 2rem;
-            padding: 0.55rem 1.4rem;
+            margin-bottom: 1.1rem;
+            padding: 0.5rem 1.3rem;
             background: rgba(255, 215, 0, 0.06);
             border: 1px solid rgba(255, 215, 0, 0.18);
             border-radius: 30px;
@@ -338,25 +340,26 @@
             body { overflow-y: auto; }
             .main-view {
                 min-height: auto;
-                padding: 2rem 1rem 4rem;
+                padding: 2.2rem 1rem 0;
                 justify-content: flex-start;
-                padding-top: 3rem;
             }
             .title-main {
-                font-size: 2.2rem;
-                letter-spacing: 0.4rem;
+                font-size: 1.95rem;
+                letter-spacing: 0.28rem;
+                text-indent: 0.28rem;
             }
             .subtitle {
-                font-size: 0.95rem;
-                letter-spacing: 0.2rem;
-                margin-bottom: 2rem;
+                font-size: 0.82rem;
+                letter-spacing: 0.16rem;
+                text-indent: 0.16rem;
+                margin-bottom: 1.2rem;
             }
             .logo-ring {
-                width: 100px;
-                height: 100px;
-                margin-bottom: 1.5rem;
+                width: 84px;
+                height: 84px;
+                margin-bottom: 1.1rem;
             }
-            .logo-ring .icon { font-size: 2.5rem; }
+            .logo-ring .icon { font-size: 2rem; }
             .coming-soon {
                 font-size: 1.6rem;
                 letter-spacing: 0.4rem;
@@ -377,12 +380,12 @@
                 min-width: 0;
             }
             .schedule-item .time { font-size: 1.2rem; }
-            .divider { width: 120px; margin: 1.5rem 0 1rem; }
+            .divider { width: 120px; margin: 1.1rem 0 0.2rem; }
         }
 
         @media (max-width: 380px) {
-            .title-main { font-size: 1.8rem; letter-spacing: 0.2rem; }
-            .subtitle { font-size: 0.85rem; letter-spacing: 0.1rem; }
+            .title-main { font-size: 1.65rem; letter-spacing: 0.18rem; text-indent: 0.18rem; }
+            .subtitle { font-size: 0.76rem; letter-spacing: 0.1rem; text-indent: 0.1rem; }
             .coming-soon { font-size: 1.3rem; letter-spacing: 0.2rem; }
             .schedule-grid { grid-template-columns: repeat(3, 1fr); gap: 0.4rem; }
             .schedule-item .time { font-size: 1rem; }
@@ -394,14 +397,15 @@
             display: block;
             max-width: 900px;
             margin: 0 auto;
-            padding: 2rem 1.5rem 6rem;
+            padding: 0.8rem 1.5rem 4rem;
         }
         .price-data-hidden h2 {
-            font-size: 1.6rem;
+            font-size: 1.35rem;
             color: #ffd700;
             text-align: center;
-            margin-bottom: 0.3rem;
+            margin-bottom: 1rem;
             letter-spacing: 0.3rem;
+            text-indent: 0.3rem;
         }
         .price-data-hidden > p {
             text-align: center;
@@ -520,7 +524,8 @@
         .price-table .tag-pending { color: #777; font-size: 0.85rem; }
         .price-table .note-none { color: #555; }
         @media (max-width: 680px) {
-            .price-data-hidden { padding: 1.5rem 0.5rem 5rem; }
+            .price-data-hidden { padding: 0.4rem 0.5rem 5rem; }
+            .price-data-hidden h2 { font-size: 1.15rem; margin-bottom: 0.85rem; letter-spacing: 0.24rem; text-indent: 0.24rem; }
             .price-table th, .price-table td { padding: 0.5rem 0.4rem; font-size: 0.8rem; }
             .price-table .price-val { font-size: 0.95rem; }
             .price-empty { padding: 1.9rem 1rem 1.7rem; border-radius: 16px; }
