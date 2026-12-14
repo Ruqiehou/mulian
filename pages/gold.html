@@ -578,8 +578,8 @@
         /* ===== 统计卡片 ===== */
         .stat-cards {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 1rem;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0.8rem;
             margin-bottom: 1.5rem;
         }
         .stat-card {
@@ -634,6 +634,7 @@
 
         @media (max-width: 680px) {
             .stat-cards { grid-template-columns: repeat(2, 1fr); gap: 0.6rem; }
+            .stat-cards .stat-card:last-child { grid-column: span 2; }
             .stat-card { padding: 0.7rem 0.5rem; }
             .stat-value { font-size: 1.15rem; }
             .stat-value.small { font-size: 0.9rem; line-height: 1.5rem; }
@@ -766,6 +767,11 @@
                 <div class="stat-value" id="statAvg">--</div>
                 <div class="stat-sub" id="statAvgCount">--</div>
             </div>
+            <div class="stat-card">
+                <div class="stat-label">本周期最高 / 最低</div>
+                <div class="stat-value small" id="statPeriod">--</div>
+                <div class="stat-sub" id="statPeriodSub">--</div>
+            </div>
         </div>
 
         <table class="price-table">
@@ -859,8 +865,8 @@
         function updateStats(published) {
             const set = (id, text) => document.getElementById(id).textContent = text;
             if (!published.length) {
-                ['statLatest', 'statChange', 'statRange', 'statAvg'].forEach(id => set(id, '--'));
-                ['statLatestTime', 'statChangePct', 'statRangeDate', 'statAvgCount'].forEach(id => set(id, '--'));
+                ['statLatest', 'statChange', 'statRange', 'statAvg', 'statPeriod'].forEach(id => set(id, '--'));
+                ['statLatestTime', 'statChangePct', 'statRangeDate', 'statAvgCount', 'statPeriodSub'].forEach(id => set(id, '--'));
                 return;
             }
             const latest = published[published.length - 1];
@@ -887,6 +893,11 @@
             set('statRangeDate', latest.date);
             set('statAvg', (prices.reduce((a, b) => a + b, 0) / prices.length).toFixed(2));
             set('statAvgCount', '当日共 ' + today.length + ' 次发布');
+
+            // 本周期（= 发布页当前全部已公布记录）最高价 / 最低价
+            const periodPrices = published.map(d => d.price);
+            set('statPeriod', Math.max(...periodPrices).toFixed(2) + ' / ' + Math.min(...periodPrices).toFixed(2));
+            set('statPeriodSub', '本周期共 ' + periodPrices.length + ' 次发布');
         }
 
         // 涨跌额列填充 + 最新行高亮
